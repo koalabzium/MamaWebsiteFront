@@ -1,4 +1,5 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { SESSION_EXPIRED_EVENT } from "../services/sessionExpiry";
 
 const TOKEN_KEY = "token";
 
@@ -49,6 +50,13 @@ const useAuth = () => {
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     setToken(null);
+  }, []);
+
+  // The API rejected our token mid-session (see services/sessionExpiry.js).
+  useEffect(() => {
+    const onExpired = () => setToken(null);
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
   }, []);
 
   const payload = token ? decodeTokenPayload(token) : null;

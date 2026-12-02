@@ -5,10 +5,12 @@ import {
   updateCategory,
   addCategory,
 } from "../services/categoryService";
+import { Alert } from "react-bootstrap";
 import useManagedList from "../hooks/useManagedList";
 
 const ManageCategories = () => {
   const {
+    error,
     items: categories,
     editingId,
     editedName,
@@ -32,6 +34,7 @@ const ManageCategories = () => {
         <div className="card-body">
           <h5 className="mb-1">Kategorie</h5>
           <p className="text-muted small mb-3">Kliknij nazwę, żeby ją zmienić (Enter zapisuje). Nową kategorię dodasz w ostatnim wierszu.</p>
+          {error && <Alert variant="danger">{error}</Alert>}
           <table className="table table-hover">
             <tbody>
               {categories.map((category) => (
