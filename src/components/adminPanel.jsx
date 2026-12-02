@@ -92,7 +92,7 @@ const AdminPanel = ({ section = "borrowings" }) => {
       )}
 
       <div className="admin-panel__content">
-        <Component me={me} onTokenChange={login} />
+        <Component me={me} onTokenChange={login} onMeChange={setMe} />
       </div>
     </div>
   );

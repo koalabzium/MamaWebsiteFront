@@ -28,3 +28,7 @@ export function createUser({ name, email, password, sendEmail }) {
 export function setUserRole(id, role) {
   return axios.post(apiEndpoint + id + "/role", { role }, { headers: authHeaders() });
 }
+
+export function changeMyEmail(currentPassword, email) {
+  return axios.put(apiEndpoint + "me/email", { currentPassword, email }, { headers: authHeaders() });
+}
