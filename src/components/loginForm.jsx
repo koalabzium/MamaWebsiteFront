@@ -1,10 +1,11 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { login } from "../services/loginService";
 
 const validate = (account) => {
   const errors = [];
   if (account.username === "") {
-    errors.push("Nazwa użytkowniczki jest wymagana.");
+    errors.push("Podaj nazwę użytkownika lub e-mail.");
   }
   if (account.password === "") {
     errors.push("Hasło jest wymagane.");
@@ -42,8 +43,8 @@ const LoginForm = ({ onLogin }) => {
     <div className="admin-login">
       <div className="card admin-login__card">
         <div className="card-body">
-          <h1 className="admin-login__title">Panel adminki</h1>
-          <p className="text-muted mb-4">Zaloguj się, żeby zarządzać biblioteką.</p>
+          <h1 className="admin-login__title">Logowanie</h1>
+          <p className="text-muted mb-4">Zaloguj się do Biblioteki Zosi.</p>
           <form className="justify-content-center" onSubmit={handleSubmit}>
             {errors && (
               <div className="alert alert-danger">
@@ -53,32 +54,36 @@ const LoginForm = ({ onLogin }) => {
               </div>
             )}
             <div className="form-group">
-              <label>Nazwa użytkowniczki</label>
+              <label htmlFor="loginName">Nazwa użytkownika lub e-mail</label>
               <input
                 onChange={handleChange}
                 value={account.username}
                 autoFocus
                 name="username"
+                id="loginName"
+                autoComplete="username"
                 className="form-control"
-                placeholder="Podaj nazwę użytkowniczki"
               ></input>
             </div>
             <div className="form-group">
-              <label>Hasło</label>
+              <label htmlFor="loginPassword">Hasło</label>
               <input
                 onChange={handleChange}
                 value={account.password}
                 type="password"
                 name="password"
                 className="form-control"
-                id="exampleInputPassword1"
-                placeholder="Podaj hasło"
+                id="loginPassword"
+                autoComplete="current-password"
               ></input>
             </div>
             <button type="submit" className="btn btn-primary btn-block">
               Zaloguj
             </button>
           </form>
+          <div className="mt-3 small">
+            <Link to="/forgot-password">Nie pamiętasz hasła?</Link>
+          </div>
         </div>
       </div>
     </div>

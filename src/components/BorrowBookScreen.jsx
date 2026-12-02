@@ -22,7 +22,7 @@ const BorrowBookScreen = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { isLoggedIn } = useAuth();
+  const { isAdmin } = useAuth();
 
   const [book, setBook] = useState(null);
   const [loadError, setLoadError] = useState(null);
@@ -81,7 +81,7 @@ const BorrowBookScreen = () => {
     }
   };
 
-  if (!isLoggedIn) {
+  if (!isAdmin) {
     return (
       <BookFormScreen title="Wypożyczanie książki" onBack={() => goBack()}>
         <Alert variant="warning">Zaloguj się w panelu adminki, żeby wypożyczać książki.</Alert>
