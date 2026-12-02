@@ -9,6 +9,7 @@ This is the frontend for **Biblioteka Zosi** / "MamaLibrary" — a library/book-
 ## Development workflow
 
 Keep it simple and use as few branches as possible:
+
 - **One branch per working session** (per repo), even when the session covers several unrelated changes. Don't create a separate branch per feature or fix; keep adding commits to the session's branch.
 - Branch from an up-to-date `master`. If the session already has a branch in that repo, use it rather than starting another.
 - One PR per session branch into `master`. Merging to `master` auto-deploys to staging; production is a separate `master` → `production` PR.

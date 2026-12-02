@@ -43,17 +43,34 @@ const ResetPassword = () => {
             </Alert>
           ) : (
             <>
-              {error && <Alert variant="danger" className="mt-3">{error}</Alert>}
+              {error && (
+                <Alert variant="danger" className="mt-3">
+                  {error}
+                </Alert>
+              )}
               <form onSubmit={handleSubmit} className="mt-3">
                 <div className="form-group mb-2">
                   <label htmlFor="resetNewPassword">Nowe hasło</label>
-                  <input id="resetNewPassword" type="password" autoComplete="new-password" className="form-control"
-                    autoFocus value={password} onChange={(e) => setPassword(e.target.value)} />
+                  <input
+                    id="resetNewPassword"
+                    type="password"
+                    autoComplete="new-password"
+                    className="form-control"
+                    autoFocus
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
                 </div>
                 <div className="form-group mb-3">
                   <label htmlFor="resetRepeatPassword">Powtórz nowe hasło</label>
-                  <input id="resetRepeatPassword" type="password" autoComplete="new-password" className="form-control"
-                    value={repeat} onChange={(e) => setRepeat(e.target.value)} />
+                  <input
+                    id="resetRepeatPassword"
+                    type="password"
+                    autoComplete="new-password"
+                    className="form-control"
+                    value={repeat}
+                    onChange={(e) => setRepeat(e.target.value)}
+                  />
                 </div>
                 <button type="submit" className="btn btn-primary btn-block" disabled={saving}>
                   {saving ? "Zapisywanie…" : "Ustaw nowe hasło"}

@@ -54,9 +54,9 @@ const AdminBorrowings = () => {
         .filter((b) => !placeFilter || b.bookPlace === placeFilter.value)
         // Active first, then newest first.
         .sort((a, b) =>
-          a.active !== b.active ? (a.active ? -1 : 1) : (b.date || "").localeCompare(a.date || "")
+          a.active !== b.active ? (a.active ? -1 : 1) : (b.date || "").localeCompare(a.date || ""),
         ),
-    [borrowings, readerFilter, placeFilter]
+    [borrowings, readerFilter, placeFilter],
   );
 
   const endBorrowing = (b) =>
@@ -67,7 +67,7 @@ const AdminBorrowings = () => {
         setBorrowings((prev) =>
           showEnded
             ? prev.map((x) => (x.id === b.id ? { ...x, active: false } : x))
-            : prev.filter((x) => x.id !== b.id)
+            : prev.filter((x) => x.id !== b.id),
         );
         setStatus({
           variant: "success",

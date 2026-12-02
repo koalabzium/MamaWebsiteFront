@@ -13,6 +13,7 @@ export const getBooksBorrowings = (id) =>
 
 export const deleteBook = (id) => axios.delete(apiEndpoint + id, { headers: authHeaders() });
 
-export const editBook = (data) => axios.put(apiEndpoint + data.id, data, { headers: authHeaders() });
+export const editBook = (data) =>
+  axios.put(apiEndpoint + data.id, data, { headers: authHeaders() });
 
 export const addBook = (data) => axios.post(apiEndpoint, data, { headers: authHeaders() });

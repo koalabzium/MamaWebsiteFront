@@ -15,12 +15,42 @@ import { getMe } from "../services/userService";
 // it's the day-to-day screen; the others are occasional setup. Users who
 // aren't admins only get their own account.
 const SECTIONS = [
-  { key: "borrowings", path: "/admin", label: "Wypożyczenia", Component: AdminBorrowings, admin: true },
-  { key: "readers", path: "/admin/readers", label: "Czytelnicy", Component: ManageReaders, admin: true },
-  { key: "categories", path: "/admin/categories", label: "Kategorie", Component: ManageCategories, admin: true },
-  { key: "places", path: "/admin/places", label: "Lokalizacje", Component: ManagePlaces, admin: true },
+  {
+    key: "borrowings",
+    path: "/admin",
+    label: "Wypożyczenia",
+    Component: AdminBorrowings,
+    admin: true,
+  },
+  {
+    key: "readers",
+    path: "/admin/readers",
+    label: "Czytelnicy",
+    Component: ManageReaders,
+    admin: true,
+  },
+  {
+    key: "categories",
+    path: "/admin/categories",
+    label: "Kategorie",
+    Component: ManageCategories,
+    admin: true,
+  },
+  {
+    key: "places",
+    path: "/admin/places",
+    label: "Lokalizacje",
+    Component: ManagePlaces,
+    admin: true,
+  },
   { key: "users", path: "/admin/users", label: "Użytkownicy", Component: ManageUsers, admin: true },
-  { key: "account", path: "/admin/account", label: "Moje konto", Component: MyAccount, admin: false },
+  {
+    key: "account",
+    path: "/admin/account",
+    label: "Moje konto",
+    Component: MyAccount,
+    admin: false,
+  },
 ];
 
 const ADMIN_ROLES = ["admin", "superadmin"];

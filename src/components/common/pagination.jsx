@@ -65,7 +65,7 @@ const Pagination = ({ itemsCount, pageSize, currentPage, onPageChange }) => {
                 {page}
               </button>
             </li>
-          )
+          ),
         )}
 
         <li className={`page-item${currentPage < pagesCount ? "" : " disabled"}`}>

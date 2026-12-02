@@ -64,8 +64,8 @@ const ManageUsers = ({ me }) => {
             </button>
           </div>
           <p className="text-muted small mb-3">
-            Nowe konta mają rolę czytelnika. Admin może nadać uprawnienia admina; odebrać je może tylko
-            superadmin.
+            Nowe konta mają rolę czytelnika. Admin może nadać uprawnienia admina; odebrać je może
+            tylko superadmin.
           </p>
 
           {loadError && <Alert variant="danger">{loadError}</Alert>}
@@ -90,12 +90,18 @@ const ManageUsers = ({ me }) => {
                     </td>
                     <td>
                       {user.role === "reader" && (
-                        <button className="btn btn-outline-primary btn-sm" onClick={() => changeRole(user, "admin")}>
+                        <button
+                          className="btn btn-outline-primary btn-sm"
+                          onClick={() => changeRole(user, "admin")}
+                        >
                           Nadaj admina
                         </button>
                       )}
                       {user.role === "admin" && isSuperadmin && (
-                        <button className="btn btn-outline-danger btn-sm" onClick={() => changeRole(user, "reader")}>
+                        <button
+                          className="btn btn-outline-danger btn-sm"
+                          onClick={() => changeRole(user, "reader")}
+                        >
                           Odbierz admina
                         </button>
                       )}

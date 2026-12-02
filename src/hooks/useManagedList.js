@@ -44,7 +44,7 @@ const useManagedList = ({ getAll, add, update, remove }) => {
         setError(`Nie udało się dodać „${name}”.`);
       }
     },
-    [add, newName]
+    [add, newName],
   );
 
   const startEdit = useCallback((item) => {
@@ -60,19 +60,15 @@ const useManagedList = ({ getAll, add, update, remove }) => {
       setEditingId(null);
       if (!name.trim() || name === item.name) return;
       setError(null);
-      setItems((prev) =>
-        prev.map((i) => (i.id === item.id ? { ...i, name } : i))
-      );
+      setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, name } : i)));
       try {
         await update(item.id, name);
       } catch {
-        setItems((prev) =>
-          prev.map((i) => (i.id === item.id ? { ...i, name: item.name } : i))
-        );
+        setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, name: item.name } : i)));
         setError(`Nie udało się zmienić nazwy „${item.name}”.`);
       }
     },
-    [editedName, update]
+    [editedName, update],
   );
 
   const handleDelete = useCallback(
@@ -86,7 +82,7 @@ const useManagedList = ({ getAll, add, update, remove }) => {
         setError(`Nie udało się usunąć „${item.name}”.`);
       }
     },
-    [remove]
+    [remove],
   );
 
   return {

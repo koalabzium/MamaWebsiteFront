@@ -52,18 +52,40 @@ const ChangePasswordModal = ({ show, onHide, onChanged }) => {
           {error && <Alert variant="danger">{error}</Alert>}
           <div className="form-group mb-2">
             <label htmlFor="currentPassword">Obecne hasło</label>
-            <input id="currentPassword" name="currentPassword" type="password" autoComplete="current-password"
-              autoFocus className="form-control" value={form.currentPassword} onChange={handleChange} />
+            <input
+              id="currentPassword"
+              name="currentPassword"
+              type="password"
+              autoComplete="current-password"
+              autoFocus
+              className="form-control"
+              value={form.currentPassword}
+              onChange={handleChange}
+            />
           </div>
           <div className="form-group mb-2">
             <label htmlFor="newPassword">Nowe hasło</label>
-            <input id="newPassword" name="newPassword" type="password" autoComplete="new-password"
-              className="form-control" value={form.newPassword} onChange={handleChange} />
+            <input
+              id="newPassword"
+              name="newPassword"
+              type="password"
+              autoComplete="new-password"
+              className="form-control"
+              value={form.newPassword}
+              onChange={handleChange}
+            />
           </div>
           <div className="form-group">
             <label htmlFor="repeatPassword">Powtórz nowe hasło</label>
-            <input id="repeatPassword" name="repeatPassword" type="password" autoComplete="new-password"
-              className="form-control" value={form.repeatPassword} onChange={handleChange} />
+            <input
+              id="repeatPassword"
+              name="repeatPassword"
+              type="password"
+              autoComplete="new-password"
+              className="form-control"
+              value={form.repeatPassword}
+              onChange={handleChange}
+            />
           </div>
         </Modal.Body>
         <Modal.Footer>

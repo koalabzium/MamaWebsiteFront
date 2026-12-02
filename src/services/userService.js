@@ -6,7 +6,11 @@ const apiEndpoint = process.env.REACT_APP_API_URL + "users/";
 export const getMe = () => axios.get(apiEndpoint + "me", { headers: authHeaders() });
 
 export const changeMyPassword = (currentPassword, newPassword) =>
-  axios.put(apiEndpoint + "me/password", { currentPassword, newPassword }, { headers: authHeaders() });
+  axios.put(
+    apiEndpoint + "me/password",
+    { currentPassword, newPassword },
+    { headers: authHeaders() },
+  );
 
 export const getUsers = () => axios.get(apiEndpoint, { headers: authHeaders() });
 

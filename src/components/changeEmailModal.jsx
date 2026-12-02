@@ -20,7 +20,8 @@ const ChangeEmailModal = ({ show, onHide, onChanged, currentEmail }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const problem = (!email.trim() && "Podaj nowy adres e-mail.") || (!password && "Podaj obecne hasło.");
+    const problem =
+      (!email.trim() && "Podaj nowy adres e-mail.") || (!password && "Podaj obecne hasło.");
     if (problem) {
       setError(problem);
       return;
@@ -52,13 +53,26 @@ const ChangeEmailModal = ({ show, onHide, onChanged, currentEmail }) => {
           {error && <Alert variant="danger">{error}</Alert>}
           <div className="form-group mb-2">
             <label htmlFor="changeEmailNew">Nowy adres e-mail</label>
-            <input id="changeEmailNew" type="email" autoComplete="email" autoFocus className="form-control"
-              value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input
+              id="changeEmailNew"
+              type="email"
+              autoComplete="email"
+              autoFocus
+              className="form-control"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
           <div className="form-group">
             <label htmlFor="changeEmailPassword">Obecne hasło (dla potwierdzenia)</label>
-            <input id="changeEmailPassword" type="password" autoComplete="current-password" className="form-control"
-              value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input
+              id="changeEmailPassword"
+              type="password"
+              autoComplete="current-password"
+              className="form-control"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </div>
         </Modal.Body>
         <Modal.Footer>

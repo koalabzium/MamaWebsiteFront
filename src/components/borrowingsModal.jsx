@@ -23,13 +23,24 @@ const BorrowingsModal = ({ borrowings, onCancelBorrowing, onHide, title = "WypoÅ
   const active = (borrowings || []).filter((b) => b.active);
 
   return (
-    <Modal onHide={onHide} aria-labelledby="borrowings-modal-title" centered show={show} enforceFocus={false}>
+    <Modal
+      onHide={onHide}
+      aria-labelledby="borrowings-modal-title"
+      centered
+      show={show}
+      enforceFocus={false}
+    >
       <Modal.Header closeButton>
         <Modal.Title id="borrowings-modal-title">{title}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {status && (
-          <Alert variant={status.variant} onClose={() => setStatus(null)} dismissible className="py-2">
+          <Alert
+            variant={status.variant}
+            onClose={() => setStatus(null)}
+            dismissible
+            className="py-2"
+          >
             {status.message}
           </Alert>
         )}

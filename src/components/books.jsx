@@ -32,8 +32,7 @@ const BooksView = () => {
   const { isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { q, category, place, sortBy, order, page, bookId, setQuery } =
-    useBooksQueryState();
+  const { q, category, place, sortBy, order, page, bookId, setQuery } = useBooksQueryState();
 
   const [books, setBooks] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -279,11 +278,7 @@ const BooksView = () => {
             />
           </div>
 
-          <form
-            onSubmit={handleSearchSubmit}
-            noValidate
-            className="books-toolbar__search"
-          >
+          <form onSubmit={handleSearchSubmit} noValidate className="books-toolbar__search">
             <div className="form-element books-toolbar__search-input">
               <input
                 placeholder="Wyszukaj"

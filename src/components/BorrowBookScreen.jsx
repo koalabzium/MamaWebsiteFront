@@ -44,11 +44,7 @@ const BorrowBookScreen = () => {
       .catch(() => !cancelled && setLoadError("Nie można pobrać książki :("));
     getReaders().then(({ data }) => {
       if (cancelled) return;
-      setReaderOptions(
-        [...data]
-          .sort(byPolishName)
-          .map((r) => ({ value: r.id, label: r.name }))
-      );
+      setReaderOptions([...data].sort(byPolishName).map((r) => ({ value: r.id, label: r.name })));
     });
     return () => {
       cancelled = true;

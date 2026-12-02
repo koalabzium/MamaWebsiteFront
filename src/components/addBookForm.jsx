@@ -9,19 +9,9 @@ import { getCategories } from "../services/categoryService";
 import BookCover from "./common/bookCover";
 import { byName } from "../utils/sort";
 
-
 const resizeFile = (file) =>
   new Promise((resolve) => {
-    Resizer.imageFileResizer(
-      file,
-      500,
-      500,
-      "JPEG",
-      70,
-      0,
-      (uri) => resolve(uri),
-      "base64"
-    );
+    Resizer.imageFileResizer(file, 500, 500, "JPEG", 70, 0, (uri) => resolve(uri), "base64");
   });
 
 const emptyForm = {
@@ -71,12 +61,8 @@ const AddBookForm = ({ book, onDoneEdit, onDoneAdd, onCancel }) => {
     const loadOptions = async () => {
       const { data: categories } = await getCategories();
       const { data: places } = await getPlaces();
-      setOptions(
-        categories.sort(byName).map((cat) => ({ value: cat.id, label: cat.name }))
-      );
-      setPlacesOptions(
-        places.sort(byName).map((pl) => ({ value: pl.id, label: pl.name }))
-      );
+      setOptions(categories.sort(byName).map((cat) => ({ value: cat.id, label: cat.name })));
+      setPlacesOptions(places.sort(byName).map((pl) => ({ value: pl.id, label: pl.name })));
     };
     loadOptions();
   }, []);
@@ -172,8 +158,7 @@ const AddBookForm = ({ book, onDoneEdit, onDoneAdd, onCancel }) => {
     available,
     originalQuantity,
   } = form;
-  const minQuantity =
-    originalQuantity !== undefined ? originalQuantity - available : 0;
+  const minQuantity = originalQuantity !== undefined ? originalQuantity - available : 0;
   const invalid = title === "" || author === "" || quantity === "";
   const previewImage = image_link || image;
 
@@ -239,9 +224,7 @@ const AddBookForm = ({ book, onDoneEdit, onDoneAdd, onCancel }) => {
                 noValidate
               />
               {editing && minQuantity > 0 && (
-                <small className="form-text text-muted">
-                  Wypożyczone: {minQuantity}
-                </small>
+                <small className="form-text text-muted">Wypożyczone: {minQuantity}</small>
               )}
             </div>
           </div>

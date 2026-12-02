@@ -16,9 +16,7 @@ const BooksGrid = ({ books, onEdit, onDelete, onBorrow, categories, places, logg
         <div className="book-card clickable" onClick={() => onClick(book)} key={book.id}>
           <div className="book-card__cover">
             <BookCover src={book.image} title={book.title} author={book.author} lazy />
-            {isUnavailable(book) && (
-              <span className="book-card__badge">Wypożyczona</span>
-            )}
+            {isUnavailable(book) && <span className="book-card__badge">Wypożyczona</span>}
           </div>
 
           <div className="book-card__body">
