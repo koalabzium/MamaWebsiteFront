@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Alert, Modal } from "react-bootstrap";
 import { changeMyPassword } from "../services/userService";
 import { passwordProblem, apiErrorMessage } from "../utils/passwords";

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Modal from "react-bootstrap/Modal";
 import { Alert } from "react-bootstrap";
 import BorrowingsList from "./borrowingsList";

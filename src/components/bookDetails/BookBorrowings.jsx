@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert } from "react-bootstrap";
 import { getBooksBorrowings } from "../../services/bookService";
 import { handleCancelBorrowing } from "../../services/borrowingService";
@@ -23,7 +23,7 @@ const BookBorrowings = ({ bookId, onChanged }) => {
       await handleCancelBorrowing(borrowing);
       setBorrowings((prev) => prev.filter(({ id }) => id !== borrowing.id));
       setStatus({ variant: "success", message: `Zakończono wypożyczenie — ${borrowing.readerName}.` });
-      if (onChanged) onChanged();
+      onChanged?.();
     } catch (err) {
       setStatus({ variant: "danger", message: "Nie udało się zakończyć wypożyczenia." });
     }

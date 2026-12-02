@@ -1,4 +1,3 @@
-import React from "react";
 import { ArrowBack } from "@material-ui/icons/";
 
 // Shared page chrome for the add and edit book screens.

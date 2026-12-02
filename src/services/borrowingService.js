@@ -1,31 +1,15 @@
 import axios from "axios";
+import { authHeaders } from "./authHeaders";
 
 const apiEndpoint = process.env.REACT_APP_API_URL + "borrowings/";
 
-export function addBorrowing(data) {
-  return axios({
-    method: "post",
-    url: apiEndpoint,
-    headers: {
-      authorization: `Bearer ${localStorage.getItem("token")}`,
-    },
-    data,
-  });
-}
+export const addBorrowing = (data) => axios.post(apiEndpoint, data, { headers: authHeaders() });
 
-export function handleCancelBorrowing(borrowing) {
-  return axios.post(
-    `${apiEndpoint}${borrowing.id}/cancel`,
-    {},
-    {
-      headers: { authorization: `Bearer ${localStorage.getItem("token")}` },
-    }
-  );
-}
+export const handleCancelBorrowing = (borrowing) =>
+  axios.post(`${apiEndpoint}${borrowing.id}/cancel`, {}, { headers: authHeaders() });
 
-export function getBorrowings({ active } = {}) {
-  return axios.get(apiEndpoint, {
+export const getBorrowings = ({ active } = {}) =>
+  axios.get(apiEndpoint, {
     params: active ? { active: "true" } : {},
-    headers: { authorization: `Bearer ${localStorage.getItem("token")}` },
+    headers: authHeaders(),
   });
-}

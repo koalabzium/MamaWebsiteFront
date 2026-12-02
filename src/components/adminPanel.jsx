@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Alert } from "react-bootstrap";
 import LoginForm from "./loginForm";
@@ -45,7 +45,7 @@ const AdminPanel = ({ section = "borrowings" }) => {
       .catch((err) => {
         // 401 is also handled globally (services/sessionExpiry.js); 403 is
         // what an API deployed before the 401/403 split still sends.
-        const status = err.response && err.response.status;
+        const status = err.response?.status;
         if (!cancelled && (status === 401 || status === 403)) logout();
       });
     return () => {

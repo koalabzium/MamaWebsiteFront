@@ -22,7 +22,7 @@ const readStoredToken = () => {
   const token = localStorage.getItem(TOKEN_KEY);
   if (!token) return null;
   const payload = decodeTokenPayload(token);
-  if (!payload || !payload.sub) {
+  if (!payload?.sub) {
     localStorage.removeItem(TOKEN_KEY);
     return null;
   }
@@ -60,7 +60,7 @@ const useAuth = () => {
   }, []);
 
   const payload = token ? decodeTokenPayload(token) : null;
-  const role = (payload && payload.role) || null;
+  const role = payload?.role || null;
 
   return {
     token,

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Alert, Badge } from "react-bootstrap";
 import { getUsers, setUserRole } from "../services/userService";
 import { apiErrorMessage } from "../utils/passwords";

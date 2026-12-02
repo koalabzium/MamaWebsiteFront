@@ -1,13 +1,10 @@
-import React from "react";
 import PropTypes from "prop-types";
 import { ArrowUpward, DeleteForever, Edit } from "@material-ui/icons/";
 import BookCover from "./common/bookCover";
 
 const isUnavailable = (book) => book.available <= 0;
 
-const BooksGrid = (props) => {
-  const { books, onEdit, onDelete, onBorrow, categories, places, logged, onClick } = props;
-
+const BooksGrid = ({ books, onEdit, onDelete, onBorrow, categories, places, logged, onClick }) => {
   const stopPropagationAndCall = (func) => (e) => {
     e.stopPropagation();
     func();
