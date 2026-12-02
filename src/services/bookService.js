@@ -13,7 +13,8 @@ export function getBook(id) {
 }
 
 export function getBooksBorrowings(id) {
-  return axios.get(apiEndpoint + id + "/borrowings");
+  // Exposes reader names, so the API requires an admin token.
+  return axios.get(apiEndpoint + id + "/borrowings", { headers: { authorization: `Bearer ${localStorage.getItem("token")}` } });
 }
 
 export function deleteBook(id) {
