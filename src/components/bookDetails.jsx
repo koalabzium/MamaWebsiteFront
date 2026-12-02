@@ -56,7 +56,7 @@ const BookDetails = ({
   onHide,
   ...modalProps
 }) => {
-  const { isLoggedIn } = useAuth();
+  const { isAdmin } = useAuth();
   const [expanded, setExpanded] = useState(false);
   const moreByAuthor = useBooksByAuthor(book);
   const bookId = book && book.id;
@@ -162,7 +162,7 @@ const BookDetails = ({
             </div>
 
             <div className="book-details__actions">
-              {isLoggedIn && onBorrow && available > 0 && (
+              {isAdmin && onBorrow && available > 0 && (
                 <button className="btn btn-warning btn-sm" onClick={() => onBorrow(book)}>
                   <ArrowUpward fontSize="inherit" /> Wypożycz
                 </button>
@@ -177,7 +177,7 @@ const BookDetails = ({
                   Strona z książką <OpenInNew fontSize="inherit" />
                 </a>
               )}
-              {isLoggedIn && onEdit && (
+              {isAdmin && onEdit && (
                 <button className="btn btn-outline-secondary btn-sm" onClick={() => onEdit(book)}>
                   <Edit fontSize="inherit" /> Edytuj
                 </button>
@@ -262,7 +262,7 @@ const BookDetails = ({
           </section>
         )}
 
-        {isLoggedIn && (
+        {isAdmin && (
           <section className="book-details__section">
             <h3 className="book-details__section-title">Wypożyczenia</h3>
             <BookBorrowings bookId={book.id} onChanged={onBorrowingsChanged} />

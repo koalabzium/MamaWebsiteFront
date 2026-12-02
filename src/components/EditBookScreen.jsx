@@ -10,7 +10,7 @@ const EditBookScreen = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { isLoggedIn } = useAuth();
+  const { isAdmin } = useAuth();
   const [book, setBook] = useState(null);
   const [error, setError] = useState(null);
 
@@ -29,7 +29,7 @@ const EditBookScreen = () => {
     };
   }, [id]);
 
-  if (!isLoggedIn) {
+  if (!isAdmin) {
     return (
       <BookFormScreen title="Edytowanie książki" onBack={goBack}>
         <Alert variant="warning">Zaloguj się w panelu adminki, żeby edytować książki.</Alert>

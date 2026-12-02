@@ -30,7 +30,7 @@ const SORT_OPTIONS = [
 ];
 
 const BooksView = () => {
-  const { isLoggedIn: logged } = useAuth();
+  const { isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const { q, category, place, sortBy, order, page, bookId, setQuery } =
@@ -242,7 +242,7 @@ const BooksView = () => {
             Książki
             {!loading && <span className="books-header__count">{totalCount}</span>}
           </h1>
-          {logged && (
+          {isAdmin && (
             <button className="btn btn-warning books-header__add" onClick={handleAdd}>
               <Add fontSize="small" /> Dodaj książkę
             </button>
@@ -349,7 +349,7 @@ const BooksView = () => {
           onEdit={handleEdit}
           onBorrow={handleBorrow}
           onClick={(book) => setQuery({ bookId: book.id })}
-          logged={logged}
+          logged={isAdmin}
         />
       </div>
 
