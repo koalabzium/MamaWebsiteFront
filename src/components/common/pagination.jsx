@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 
 // Page numbers to show: always the first and last page, plus `around` pages
@@ -66,7 +65,7 @@ const Pagination = ({ itemsCount, pageSize, currentPage, onPageChange }) => {
                 {page}
               </button>
             </li>
-          )
+          ),
         )}
 
         <li className={`page-item${currentPage < pagesCount ? "" : " disabled"}`}>

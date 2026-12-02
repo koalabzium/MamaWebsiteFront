@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import { OpenInNew, Edit, ArrowUpward, Close, Room } from "@material-ui/icons/";
 import BookBorrowings from "./bookDetails/BookBorrowings";
@@ -23,8 +23,8 @@ const sameAuthor = (a, b) => (a || "").trim().toLowerCase() === (b || "").trim()
 // an exact author match.
 const useBooksByAuthor = (book) => {
   const [books, setBooks] = useState([]);
-  const author = book && book.author;
-  const id = book && book.id;
+  const author = book?.author;
+  const id = book?.id;
 
   useEffect(() => {
     setBooks([]);
@@ -59,7 +59,7 @@ const BookDetails = ({
   const { isAdmin } = useAuth();
   const [expanded, setExpanded] = useState(false);
   const moreByAuthor = useBooksByAuthor(book);
-  const bookId = book && book.id;
+  const bookId = book?.id;
 
   useEffect(() => setExpanded(false), [bookId]);
 
@@ -69,7 +69,7 @@ const BookDetails = ({
 
   const link = normalizeLink(book.link);
   const placeName = places.get(book.place);
-  const categoryName = categories && categories.get(book.category);
+  const categoryName = categories?.get(book.category);
   // The DB field is called "location", but it has always held the publisher.
   const publisher = (book.location || "").trim();
   const available = Number(book.available) || 0;
@@ -82,7 +82,7 @@ const BookDetails = ({
       : description;
 
   // Clicking author/category/location browses the catalogue by it.
-  const browse = (partial) => onBrowse && onBrowse(partial);
+  const browse = (partial) => onBrowse?.(partial);
 
   return (
     <Modal
@@ -249,7 +249,7 @@ const BookDetails = ({
                   type="button"
                   key={b.id}
                   className="book-details__more-item"
-                  onClick={() => onSelectBook && onSelectBook(b)}
+                  onClick={() => onSelectBook?.(b)}
                   title={b.title}
                 >
                   <div className="book-details__more-cover">

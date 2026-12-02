@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Alert } from "react-bootstrap";
 import ChangePasswordModal from "./changePasswordModal";
 import ChangeEmailModal from "./changeEmailModal";
@@ -36,9 +36,14 @@ const MyAccount = ({ me, onTokenChange, onMeChange }) => {
               </tr>
               <tr>
                 <td className="text-muted">E-mail</td>
-                <td>{me.email || <span className="text-muted">brak (nie zadziała reset hasła)</span>}</td>
                 <td>
-                  <button className="btn btn-outline-primary btn-sm" onClick={() => setOpenModal("email")}>
+                  {me.email || <span className="text-muted">brak (nie zadziała reset hasła)</span>}
+                </td>
+                <td>
+                  <button
+                    className="btn btn-outline-primary btn-sm"
+                    onClick={() => setOpenModal("email")}
+                  >
                     {me.email ? "Zmień" : "Dodaj"}
                   </button>
                 </td>
@@ -47,7 +52,10 @@ const MyAccount = ({ me, onTokenChange, onMeChange }) => {
                 <td className="text-muted">Hasło</td>
                 <td>••••••••</td>
                 <td>
-                  <button className="btn btn-outline-primary btn-sm" onClick={() => setOpenModal("password")}>
+                  <button
+                    className="btn btn-outline-primary btn-sm"
+                    onClick={() => setOpenModal("password")}
+                  >
                     Zmień
                   </button>
                 </td>

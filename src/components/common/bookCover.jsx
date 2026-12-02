@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { MenuBook } from "@material-ui/icons/";
 
 // Book cover with a built-in placeholder, used both when a book has no image

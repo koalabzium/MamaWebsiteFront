@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Alert, Spinner } from "react-bootstrap";
 import Select from "react-select";
@@ -9,13 +9,15 @@ import { getReaders } from "../services/readerService";
 import { addBorrowing } from "../services/borrowingService";
 import { todayLocal } from "../utils/dates";
 import useAuth from "../hooks/useAuth";
+import { byPolishName } from "../utils/sort";
 
 // One copy per borrowing — borrowing several copies at once isn't something
 // the library does, so the amount is fixed rather than editable.
 const QUANTITY = 1;
 
 const errorMessage = (err) =>
-  (err.response && err.response.data && (err.response.data.message || err.response.data.error)) ||
+  err.response?.data?.message ||
+  err.response?.data?.error ||
   "Nie udało się wypożyczyć książki. Spróbuj ponownie.";
 
 const BorrowBookScreen = () => {
@@ -32,7 +34,7 @@ const BorrowBookScreen = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
 
-  const backTo = `/books${(location.state && location.state.from) || ""}`;
+  const backTo = `/books${location.state?.from || ""}`;
   const goBack = (state) => navigate(backTo, state ? { state } : undefined);
 
   useEffect(() => {
@@ -42,11 +44,7 @@ const BorrowBookScreen = () => {
       .catch(() => !cancelled && setLoadError("Nie można pobrać książki :("));
     getReaders().then(({ data }) => {
       if (cancelled) return;
-      setReaderOptions(
-        [...data]
-          .sort((a, b) => (a.name || "").localeCompare(b.name || "", "pl"))
-          .map((r) => ({ value: r.id, label: r.name }))
-      );
+      setReaderOptions([...data].sort(byPolishName).map((r) => ({ value: r.id, label: r.name })));
     });
     return () => {
       cancelled = true;

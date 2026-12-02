@@ -9,11 +9,9 @@ export const SESSION_EXPIRED_EVENT = "auth:session-expired";
 
 export const installSessionExpiryHandler = () =>
   axios.interceptors.response.use(undefined, (error) => {
-    const sentToken =
-      error.config &&
-      error.config.headers &&
-      (error.config.headers.authorization || error.config.headers.Authorization);
-    if (sentToken && error.response && error.response.status === 401) {
+    const headers = error.config?.headers;
+    const sentToken = headers?.authorization || headers?.Authorization;
+    if (sentToken && error.response?.status === 401) {
       localStorage.removeItem("token");
       window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
     }

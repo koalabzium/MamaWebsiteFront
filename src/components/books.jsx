@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Pagination from "./common/pagination";
 import BooksGrid from "./booksGrid";
-import Categories from "./categories";
-import Places from "./places";
+import FilterDropdown from "./common/filterDropdown";
 import { Add, Close } from "@material-ui/icons/";
 import { getBooks, deleteBook, getBook } from "../services/bookService";
 import { getCategories } from "../services/categoryService";
@@ -14,6 +13,7 @@ import BookDetails from "./bookDetails";
 import { useNavigate, useLocation } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import useBooksQueryState from "../hooks/useBooksQueryState";
+import { byName } from "../utils/sort";
 
 // Books per page we ask the API for. Must stay a multiple of both grid
 // column counts (2 on phones, 6 wider — see .books-grid) so pages end on a
@@ -21,7 +21,6 @@ import useBooksQueryState from "../hooks/useBooksQueryState";
 // used (pageSize); an older API without that field always paged by 10.
 const PAGE_SIZE = 24;
 const LEGACY_PAGE_SIZE = 10;
-const sortByName = (a, b) => (a.name > b.name ? 1 : b.name > a.name ? -1 : 0);
 
 const SORT_OPTIONS = [
   { column: "title", label: "Tytuł" },
@@ -33,8 +32,7 @@ const BooksView = () => {
   const { isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { q, category, place, sortBy, order, page, bookId, setQuery } =
-    useBooksQueryState();
+  const { q, category, place, sortBy, order, page, bookId, setQuery } = useBooksQueryState();
 
   const [books, setBooks] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -45,7 +43,7 @@ const BooksView = () => {
   const [placesLookup, setPlacesLookup] = useState(new Map());
   // One-off message handed over via navigation state (e.g. "book borrowed"
   // from the borrow screen).
-  const [flash, setFlash] = useState(() => (location.state && location.state.flash) || null);
+  const [flash, setFlash] = useState(() => location.state?.flash || null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [currentBook, setCurrentBook] = useState(null);
@@ -62,8 +60,8 @@ const BooksView = () => {
     const loadReferenceData = async () => {
       const { data: cats } = await getCategories();
       const { data: pls } = await getPlaces();
-      const sortedCats = [...cats].sort(sortByName);
-      const sortedPlaces = [...pls].sort(sortByName);
+      const sortedCats = [...cats].sort(byName);
+      const sortedPlaces = [...pls].sort(byName);
 
       setCategories(sortedCats);
       setPlaces(sortedPlaces);
@@ -131,7 +129,7 @@ const BooksView = () => {
   // Drop the flash from history state right away so a refresh or
   // back-navigation doesn't show it again, and hide it after a while.
   useEffect(() => {
-    if (location.state && location.state.flash) {
+    if (location.state?.flash) {
       navigate(location.pathname + location.search, { replace: true, state: null });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -182,7 +180,6 @@ const BooksView = () => {
   const handleBorrow = (book) => goToBookScreen(book, "borrow");
 
   const handleAdd = () => navigate("/books/add");
-
 
   const handlePageChange = (newPage) => {
     setQuery({ page: newPage });
@@ -235,7 +232,7 @@ const BooksView = () => {
   };
 
   return (
-    <React.Fragment>
+    <>
       <div>
         <div className="books-header">
           <h1 className="books-header__title">
@@ -261,28 +258,28 @@ const BooksView = () => {
         )}
 
         <div className="books-toolbar">
-          <div className={"form-element"}>
-            <Categories
-              categories={categories}
+          <div className="form-element">
+            <FilterDropdown
+              id="dropdown-basic"
+              label="Kategorie"
+              items={categories}
               onFilter={handleFilter}
               current={categoriesLookup.get(category)}
             />
           </div>
 
-          <div className={"form-element"}>
-            <Places
-              places={places}
+          <div className="form-element">
+            <FilterDropdown
+              id="dropdown-basic-places"
+              label="Lokalizacje"
+              items={places}
               onFilter={handlePlaceFilter}
               current={placesLookup.get(place)}
             />
           </div>
 
-          <form
-            onSubmit={handleSearchSubmit}
-            noValidate
-            className="books-toolbar__search"
-          >
-            <div className={"form-element books-toolbar__search-input"}>
+          <form onSubmit={handleSearchSubmit} noValidate className="books-toolbar__search">
+            <div className="form-element books-toolbar__search-input">
               <input
                 placeholder="Wyszukaj"
                 name="search"
@@ -293,12 +290,12 @@ const BooksView = () => {
               />
             </div>
 
-            <div className={"form-element"}>
+            <div className="form-element">
               <button className="btn btn-info">Szukaj</button>
             </div>
           </form>
 
-          <div className={"form-element"}>
+          <div className="form-element">
             <Dropdown>
               <Dropdown.Toggle variant="outline-secondary" id="dropdown-sort">
                 Sortuj: {SORT_OPTIONS.find((o) => o.column === sortBy)?.label}{" "}
@@ -333,7 +330,7 @@ const BooksView = () => {
           </div>
         )}
 
-        {error && <Alert variant={"danger"}>{error.message}</Alert>}
+        {error && <Alert variant="danger">{error.message}</Alert>}
 
         {loading && (
           <div style={{ display: "flex", justifyContent: "center", padding: 5 }}>
@@ -372,7 +369,7 @@ const BooksView = () => {
         onBrowse={handleBrowse}
         onSelectBook={(book) => setQuery({ bookId: book.id })}
       />
-    </React.Fragment>
+    </>
   );
 };
 

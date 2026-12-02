@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Alert, Modal } from "react-bootstrap";
 import { createUser } from "../services/userService";
 import { generatePassword, passwordProblem, apiErrorMessage } from "../utils/passwords";
@@ -13,7 +13,8 @@ const CreatedResult = ({ result }) => {
   if (delivery === "email" && emailSent) {
     return (
       <Alert variant="success" className="mb-0">
-        Konto <strong>{user.name}</strong> zostało utworzone. Dane logowania wysłaliśmy na {user.email}.
+        Konto <strong>{user.name}</strong> zostało utworzone. Dane logowania wysłaliśmy na{" "}
+        {user.email}.
       </Alert>
     );
   }
@@ -32,7 +33,8 @@ const CreatedResult = ({ result }) => {
         Hasło: <code>{password}</code>
       </div>
       <div className="small mt-2">
-        Po zamknięciu tego okna hasło nie będzie już nigdzie widoczne. Użytkownik może je zmienić w „Moje konto”.
+        Po zamknięciu tego okna hasło nie będzie już nigdzie widoczne. Użytkownik może je zmienić w
+        „Moje konto”.
       </div>
     </Alert>
   );
@@ -79,7 +81,12 @@ const CreateUserModal = ({ show, onHide, onCreated }) => {
         password: form.password,
         sendEmail: form.delivery === "email",
       });
-      setResult({ user: data.user, password: form.password, delivery: form.delivery, emailSent: data.emailSent });
+      setResult({
+        user: data.user,
+        password: form.password,
+        delivery: form.delivery,
+        emailSent: data.emailSent,
+      });
       setError(null);
       onCreated();
     } catch (err) {
@@ -110,27 +117,58 @@ const CreateUserModal = ({ show, onHide, onCreated }) => {
       ) : (
         <form onSubmit={handleSubmit} noValidate>
           <Modal.Body>
-            <p className="text-muted small">Nowe konto ma rolę czytelnika. Uprawnienia admina nadasz na liście.</p>
+            <p className="text-muted small">
+              Nowe konto ma rolę czytelnika. Uprawnienia admina nadasz na liście.
+            </p>
             {error && <Alert variant="danger">{error}</Alert>}
             <div className="form-group mb-2">
               <label htmlFor="newUserName">Nazwa użytkownika</label>
-              <input id="newUserName" name="name" className="form-control" autoComplete="off" autoFocus
-                value={form.name} onChange={handleChange} />
+              <input
+                id="newUserName"
+                name="name"
+                className="form-control"
+                autoComplete="off"
+                autoFocus
+                value={form.name}
+                onChange={handleChange}
+              />
             </div>
             <div className="form-group mb-2">
               <label htmlFor="newUserEmail">E-mail</label>
-              <input id="newUserEmail" name="email" type="email" className="form-control" autoComplete="off"
-                value={form.email} onChange={handleChange} />
+              <input
+                id="newUserEmail"
+                name="email"
+                type="email"
+                className="form-control"
+                autoComplete="off"
+                value={form.email}
+                onChange={handleChange}
+              />
             </div>
             <div className="form-group mb-3">
               <label htmlFor="newUserPassword">Hasło</label>
               <div className="input-group">
-                <input id="newUserPassword" name="password" type={showPassword ? "text" : "password"}
-                  className="form-control" autoComplete="new-password" value={form.password} onChange={handleChange} />
-                <button type="button" className="btn btn-outline-secondary" onClick={() => setShowPassword(!showPassword)}>
+                <input
+                  id="newUserPassword"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  className="form-control"
+                  autoComplete="new-password"
+                  value={form.password}
+                  onChange={handleChange}
+                />
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
                   {showPassword ? "Ukryj" : "Pokaż"}
                 </button>
-                <button type="button" className="btn btn-outline-secondary" onClick={handleGenerate}>
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={handleGenerate}
+                >
                   Generuj
                 </button>
               </div>
@@ -138,15 +176,29 @@ const CreateUserModal = ({ show, onHide, onCreated }) => {
             <fieldset>
               <legend className="form-label fs-6 mb-1">Jak przekazać dane logowania?</legend>
               <div className="form-check">
-                <input className="form-check-input" type="radio" name="delivery" id="deliveryShow" value="show"
-                  checked={form.delivery === "show"} onChange={handleChange} />
+                <input
+                  className="form-check-input"
+                  type="radio"
+                  name="delivery"
+                  id="deliveryShow"
+                  value="show"
+                  checked={form.delivery === "show"}
+                  onChange={handleChange}
+                />
                 <label className="form-check-label" htmlFor="deliveryShow">
                   Pokaż mi hasło, przekażę je sam(a)
                 </label>
               </div>
               <div className="form-check">
-                <input className="form-check-input" type="radio" name="delivery" id="deliveryEmail" value="email"
-                  checked={form.delivery === "email"} onChange={handleChange} />
+                <input
+                  className="form-check-input"
+                  type="radio"
+                  name="delivery"
+                  id="deliveryEmail"
+                  value="email"
+                  checked={form.delivery === "email"}
+                  onChange={handleChange}
+                />
                 <label className="form-check-label" htmlFor="deliveryEmail">
                   Wyślij nazwę użytkownika i hasło na podany e-mail
                 </label>

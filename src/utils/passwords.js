@@ -19,4 +19,4 @@ export const passwordProblem = (password) =>
 
 // The API answers errors as {message}; fall back to a generic text.
 export const apiErrorMessage = (error, fallback = "Coś poszło nie tak. Spróbuj ponownie.") =>
-  (error && error.response && error.response.data && error.response.data.message) || fallback;
+  error?.response?.data?.message || fallback;

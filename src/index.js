@@ -1,4 +1,3 @@
-import React from "react";
 import ReactDOM from "react-dom";
 // Bootstrap first, then our own CSS (index.css here, App.css via App), so
 // our rules win over Bootstrap's when specificity is equal.
@@ -15,7 +14,7 @@ ReactDOM.render(
   <HashRouter>
     <App />
   </HashRouter>,
-  document.getElementById("root")
+  document.getElementById("root"),
 );
 
 serviceWorker.unregister();

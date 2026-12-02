@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { addBook, editBook } from "../services/bookService";
 import Dropzone from "react-dropzone";
 import Resizer from "react-image-file-resizer";
@@ -7,21 +7,11 @@ import { getPlaces } from "../services/placeService";
 import Select from "react-select";
 import { getCategories } from "../services/categoryService";
 import BookCover from "./common/bookCover";
-
-const sortByName = (a, b) => (a.name > b.name ? 1 : b.name > a.name ? -1 : 0);
+import { byName } from "../utils/sort";
 
 const resizeFile = (file) =>
   new Promise((resolve) => {
-    Resizer.imageFileResizer(
-      file,
-      500,
-      500,
-      "JPEG",
-      70,
-      0,
-      (uri) => resolve(uri),
-      "base64"
-    );
+    Resizer.imageFileResizer(file, 500, 500, "JPEG", 70, 0, (uri) => resolve(uri), "base64");
   });
 
 const emptyForm = {
@@ -71,20 +61,11 @@ const AddBookForm = ({ book, onDoneEdit, onDoneAdd, onCancel }) => {
     const loadOptions = async () => {
       const { data: categories } = await getCategories();
       const { data: places } = await getPlaces();
-      setOptions(
-        categories.sort(sortByName).map((cat) => ({ value: cat.id, label: cat.name }))
-      );
-      setPlacesOptions(
-        places.sort(sortByName).map((pl) => ({ value: pl.id, label: pl.name }))
-      );
+      setOptions(categories.sort(byName).map((cat) => ({ value: cat.id, label: cat.name })));
+      setPlacesOptions(places.sort(byName).map((pl) => ({ value: pl.id, label: pl.name })));
     };
     loadOptions();
   }, []);
-
-  const validateForm = () => {
-    const { title, author, quantity } = form;
-    return title === "" || author === "" || quantity === "";
-  };
 
   const handleChange = (e) => {
     // Read the SyntheticEvent's fields synchronously — React 16 pools and
@@ -104,7 +85,6 @@ const AddBookForm = ({ book, onDoneEdit, onDoneAdd, onCancel }) => {
       setForm((prev) => ({ ...prev, image }));
     }
   };
-
 
   const toError = (err) => {
     if (err.response) {
@@ -178,9 +158,8 @@ const AddBookForm = ({ book, onDoneEdit, onDoneAdd, onCancel }) => {
     available,
     originalQuantity,
   } = form;
-  const minQuantity =
-    originalQuantity !== undefined ? originalQuantity - available : 0;
-  const invalid = validateForm();
+  const minQuantity = originalQuantity !== undefined ? originalQuantity - available : 0;
+  const invalid = title === "" || author === "" || quantity === "";
   const previewImage = image_link || image;
 
   return (
@@ -245,9 +224,7 @@ const AddBookForm = ({ book, onDoneEdit, onDoneAdd, onCancel }) => {
                 noValidate
               />
               {editing && minQuantity > 0 && (
-                <small className="form-text text-muted">
-                  Wypożyczone: {minQuantity}
-                </small>
+                <small className="form-text text-muted">Wypożyczone: {minQuantity}</small>
               )}
             </div>
           </div>

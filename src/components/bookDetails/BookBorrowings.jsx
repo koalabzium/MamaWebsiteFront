@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert } from "react-bootstrap";
 import { getBooksBorrowings } from "../../services/bookService";
 import { handleCancelBorrowing } from "../../services/borrowingService";
@@ -22,8 +22,11 @@ const BookBorrowings = ({ bookId, onChanged }) => {
     try {
       await handleCancelBorrowing(borrowing);
       setBorrowings((prev) => prev.filter(({ id }) => id !== borrowing.id));
-      setStatus({ variant: "success", message: `Zakończono wypożyczenie — ${borrowing.readerName}.` });
-      if (onChanged) onChanged();
+      setStatus({
+        variant: "success",
+        message: `Zakończono wypożyczenie — ${borrowing.readerName}.`,
+      });
+      onChanged?.();
     } catch (err) {
       setStatus({ variant: "danger", message: "Nie udało się zakończyć wypożyczenia." });
     }
@@ -34,7 +37,12 @@ const BookBorrowings = ({ bookId, onChanged }) => {
   return (
     <div>
       {status && (
-        <Alert variant={status.variant} onClose={() => setStatus(null)} dismissible className="py-2">
+        <Alert
+          variant={status.variant}
+          onClose={() => setStatus(null)}
+          dismissible
+          className="py-2"
+        >
           {status.message}
         </Alert>
       )}

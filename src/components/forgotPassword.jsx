@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert } from "react-bootstrap";
 import { requestPasswordReset } from "../services/passwordResetService";
@@ -40,14 +40,21 @@ const ForgotPassword = () => {
           ) : (
             <>
               <p className="text-muted mb-4">
-                Podaj adres e-mail przypisany do konta. Wyślemy na niego link do ustawienia nowego hasła.
+                Podaj adres e-mail przypisany do konta. Wyślemy na niego link do ustawienia nowego
+                hasła.
               </p>
               {error && <Alert variant="danger">{error}</Alert>}
               <form onSubmit={handleSubmit}>
                 <div className="form-group mb-3">
                   <label htmlFor="resetEmail">E-mail</label>
-                  <input id="resetEmail" type="email" className="form-control" autoFocus
-                    value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <input
+                    id="resetEmail"
+                    type="email"
+                    className="form-control"
+                    autoFocus
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
                 <button type="submit" className="btn btn-primary btn-block" disabled={sending}>
                   {sending ? "Wysyłanie…" : "Wyślij link"}

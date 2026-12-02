@@ -1,40 +1,13 @@
 import axios from "axios";
+import { authHeaders } from "./authHeaders";
 
 const apiEndpoint = process.env.REACT_APP_API_URL + "places/";
 
-export function getPlaces() {
-  return axios.get(apiEndpoint);
-}
+export const getPlaces = () => axios.get(apiEndpoint);
 
-export function addPlace(name) {
-  return axios({
-    method: "post",
-    url: apiEndpoint,
-    headers: {
-      authorization: `Bearer ${localStorage.getItem("token")}`,
-    },
-    data: {
-      name,
-    },
-  });
-}
+export const addPlace = (name) => axios.post(apiEndpoint, { name }, { headers: authHeaders() });
 
-export function deletePlace(id) {
-  return axios({
-    method: "delete",
-    url: apiEndpoint + id,
-    headers: { authorization: `Bearer ${localStorage.getItem("token")}` },
-  });
-}
+export const deletePlace = (id) => axios.delete(apiEndpoint + id, { headers: authHeaders() });
 
-export function updatePlace(id, name) {
-  return axios({
-    method: "put",
-    url: apiEndpoint + id,
-    headers: { authorization: `Bearer ${localStorage.getItem("token")}` },
-    data: {
-      id,
-      name,
-    },
-  });
-}
+export const updatePlace = (id, name) =>
+  axios.put(apiEndpoint + id, { id, name }, { headers: authHeaders() });

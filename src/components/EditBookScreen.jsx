@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Alert, Spinner } from "react-bootstrap";
 import AddBookForm from "./addBookForm";
@@ -16,7 +16,7 @@ const EditBookScreen = () => {
 
   // The books list passes its query string (filters/sort/page) along, so
   // going back lands on the same view the edit was started from.
-  const backTo = `/books${(location.state && location.state.from) || ""}`;
+  const backTo = `/books${location.state?.from || ""}`;
   const goBack = () => navigate(backTo);
 
   useEffect(() => {

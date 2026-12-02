@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import { Alert, Spinner } from "react-bootstrap";
 import Select from "react-select";
 import { AssignmentReturn } from "@material-ui/icons/";
@@ -6,8 +6,7 @@ import { getBorrowings, handleCancelBorrowing } from "../services/borrowingServi
 import { getReaders } from "../services/readerService";
 import { getPlaces } from "../services/placeService";
 import { confirmEndBorrowing } from "./common/confirmAction";
-
-const byName = (a, b) => (a.name || "").localeCompare(b.name || "", "pl");
+import { byPolishName } from "../utils/sort";
 
 // All borrowings across the library, filterable by reader and by the
 // borrowed book's location. Shows only active (not yet returned) borrowings
@@ -24,8 +23,8 @@ const AdminBorrowings = () => {
   const [pendingId, setPendingId] = useState(null);
 
   useEffect(() => {
-    getReaders().then(({ data }) => setReaders([...data].sort(byName)));
-    getPlaces().then(({ data }) => setPlaces([...data].sort(byName)));
+    getReaders().then(({ data }) => setReaders([...data].sort(byPolishName)));
+    getPlaces().then(({ data }) => setPlaces([...data].sort(byPolishName)));
   }, []);
 
   const load = useCallback(async () => {
@@ -55,9 +54,9 @@ const AdminBorrowings = () => {
         .filter((b) => !placeFilter || b.bookPlace === placeFilter.value)
         // Active first, then newest first.
         .sort((a, b) =>
-          a.active !== b.active ? (a.active ? -1 : 1) : (b.date || "").localeCompare(a.date || "")
+          a.active !== b.active ? (a.active ? -1 : 1) : (b.date || "").localeCompare(a.date || ""),
         ),
-    [borrowings, readerFilter, placeFilter]
+    [borrowings, readerFilter, placeFilter],
   );
 
   const endBorrowing = (b) =>
@@ -68,7 +67,7 @@ const AdminBorrowings = () => {
         setBorrowings((prev) =>
           showEnded
             ? prev.map((x) => (x.id === b.id ? { ...x, active: false } : x))
-            : prev.filter((x) => x.id !== b.id)
+            : prev.filter((x) => x.id !== b.id),
         );
         setStatus({
           variant: "success",

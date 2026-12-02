@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { login } from "../services/loginService";
 
@@ -63,7 +63,7 @@ const LoginForm = ({ onLogin }) => {
                 id="loginName"
                 autoComplete="username"
                 className="form-control"
-              ></input>
+              />
             </div>
             <div className="form-group">
               <label htmlFor="loginPassword">Hasło</label>
@@ -75,7 +75,7 @@ const LoginForm = ({ onLogin }) => {
                 className="form-control"
                 id="loginPassword"
                 autoComplete="current-password"
-              ></input>
+              />
             </div>
             <button type="submit" className="btn btn-primary btn-block">
               Zaloguj

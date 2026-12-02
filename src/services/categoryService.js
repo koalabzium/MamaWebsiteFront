@@ -1,40 +1,13 @@
 import axios from "axios";
+import { authHeaders } from "./authHeaders";
 
 const apiEndpoint = process.env.REACT_APP_API_URL + "categories/";
 
-export function getCategories() {
-  return axios.get(apiEndpoint);
-}
+export const getCategories = () => axios.get(apiEndpoint);
 
-export function addCategory(name) {
-  return axios({
-    method: "post",
-    url: apiEndpoint,
-    headers: {
-      authorization: `Bearer ${localStorage.getItem("token")}`,
-    },
-    data: {
-      name,
-    },
-  });
-}
+export const addCategory = (name) => axios.post(apiEndpoint, { name }, { headers: authHeaders() });
 
-export function deleteCategory(id) {
-  return axios({
-    method: "delete",
-    url: apiEndpoint + id,
-    headers: { authorization: `Bearer ${localStorage.getItem("token")}` },
-  });
-}
+export const deleteCategory = (id) => axios.delete(apiEndpoint + id, { headers: authHeaders() });
 
-export function updateCategory(id, name) {
-  return axios({
-    method: "put",
-    url: apiEndpoint + id,
-    headers: { authorization: `Bearer ${localStorage.getItem("token")}` },
-    data: {
-      id,
-      name,
-    },
-  });
-}
+export const updateCategory = (id, name) =>
+  axios.put(apiEndpoint + id, { id, name }, { headers: authHeaders() });

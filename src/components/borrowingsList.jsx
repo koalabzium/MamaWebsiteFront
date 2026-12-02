@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { AssignmentReturn } from "@material-ui/icons/";
 import { confirmEndBorrowing } from "./common/confirmAction";
 

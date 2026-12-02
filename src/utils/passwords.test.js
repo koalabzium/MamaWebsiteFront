@@ -23,7 +23,9 @@ test("passwordProblem enforces the minimum length", () => {
 test("decodeTokenPayload reads a base64url JWT payload and rejects junk", () => {
   const payload = { sub: "u1", role: "admin", name: "Zoś?ą>" };
   const b64url = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
-    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
   expect(decodeTokenPayload(`h.${b64url}.s`)).toMatchObject({ sub: "u1", role: "admin" });
   expect(decodeTokenPayload("not-a-token")).toBeNull();
 });

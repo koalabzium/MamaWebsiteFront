@@ -1,49 +1,17 @@
 import axios from "axios";
+import { authHeaders } from "./authHeaders";
 
 const apiEndpoint = process.env.REACT_APP_API_URL + "readers/";
 
 // Reader data is admin-only on the API, so even reads send the token.
-export function getReaders() {
-  return axios.get(apiEndpoint, { headers: { authorization: `Bearer ${localStorage.getItem("token")}` } });
-}
+export const getReaders = () => axios.get(apiEndpoint, { headers: authHeaders() });
 
-export function getReader(id) {
-  return axios.get(apiEndpoint + id, { headers: { authorization: `Bearer ${localStorage.getItem("token")}` } });
-}
+export const getReadersBorrowings = (id) =>
+  axios.get(`${apiEndpoint}${id}/borrowings`, { headers: authHeaders() });
 
-export function getReadersBorrowings(id) {
-  return axios.get(apiEndpoint + id + "/borrowings", { headers: { authorization: `Bearer ${localStorage.getItem("token")}` } });
-}
+export const addReader = (name) => axios.post(apiEndpoint, { name }, { headers: authHeaders() });
 
-export function addReader(name) {
-  return axios({
-    method: "post",
-    url: apiEndpoint,
-    headers: {
-      authorization: `Bearer ${localStorage.getItem("token")}`,
-    },
-    data: {
-      name,
-    },
-  });
-}
+export const deleteReader = (id) => axios.delete(apiEndpoint + id, { headers: authHeaders() });
 
-export function deleteReader(id) {
-  return axios({
-    method: "delete",
-    url: apiEndpoint + id,
-    headers: { authorization: `Bearer ${localStorage.getItem("token")}` },
-  });
-}
-
-export function updateReader(id, name) {
-  return axios({
-    method: "put",
-    url: apiEndpoint + id,
-    headers: { authorization: `Bearer ${localStorage.getItem("token")}` },
-    data: {
-      id,
-      name,
-    },
-  });
-}
+export const updateReader = (id, name) =>
+  axios.put(apiEndpoint + id, { id, name }, { headers: authHeaders() });
