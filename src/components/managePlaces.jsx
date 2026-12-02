@@ -5,10 +5,12 @@ import {
   updatePlace,
   addPlace,
 } from "../services/placeService";
+import { Alert } from "react-bootstrap";
 import useManagedList from "../hooks/useManagedList";
 
 const ManagePlaces = () => {
   const {
+    error,
     items: places,
     editingId,
     editedName,
@@ -32,6 +34,7 @@ const ManagePlaces = () => {
         <div className="card-body">
           <h5 className="mb-1">Lokalizacje</h5>
           <p className="text-muted small mb-3">Kliknij nazwę, żeby ją zmienić (Enter zapisuje). Nową lokalizację dodasz w ostatnim wierszu.</p>
+          {error && <Alert variant="danger">{error}</Alert>}
           <table className="table table-hover">
             <tbody>
               {places.map((place) => (

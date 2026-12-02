@@ -7,6 +7,9 @@ import "./index.css";
 import App from "./App";
 import { HashRouter } from "react-router-dom";
 import * as serviceWorker from "./serviceWorker";
+import { installSessionExpiryHandler } from "./services/sessionExpiry";
+
+installSessionExpiryHandler();
 
 ReactDOM.render(
   <HashRouter>

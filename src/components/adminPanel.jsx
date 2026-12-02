@@ -43,7 +43,10 @@ const AdminPanel = ({ section = "borrowings" }) => {
     getMe()
       .then(({ data }) => !cancelled && setMe(data))
       .catch((err) => {
-        if (!cancelled && err.response && err.response.status === 403) logout();
+        // 401 is also handled globally (services/sessionExpiry.js); 403 is
+        // what an API deployed before the 401/403 split still sends.
+        const status = err.response && err.response.status;
+        if (!cancelled && (status === 401 || status === 403)) logout();
       });
     return () => {
       cancelled = true;

@@ -9,6 +9,7 @@ import {
 import BorrowingsModal from "./borrowingsModal";
 import { handleCancelBorrowing } from "../services/borrowingService";
 import { MenuBook } from "@material-ui/icons/";
+import { Alert } from "react-bootstrap";
 import useManagedList from "../hooks/useManagedList";
 
 // readers' POST response is shaped { message: reader } rather than the
@@ -21,6 +22,7 @@ const addReaderNormalized = async (name) => {
 
 const ManageReaders = () => {
   const {
+    error,
     items: readers,
     editingId,
     editedName,
@@ -60,6 +62,7 @@ const ManageReaders = () => {
           <div className="card-body">
             <h5 className="mb-1">Czytelniczki i czytelnicy</h5>
           <p className="text-muted small mb-3">Kliknij nazwę, żeby ją zmienić (Enter zapisuje). Nową osobę dodasz w ostatnim wierszu.</p>
+          {error && <Alert variant="danger">{error}</Alert>}
             <table className="table table-hover">
               <tbody>
                 {readers.map((reader) => (
