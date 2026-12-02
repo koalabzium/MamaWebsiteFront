@@ -8,6 +8,8 @@ import BorrowBookScreen from "./components/BorrowBookScreen";
 import Navigation from "./components/naviagtion";
 import AdminPanel from "./components/adminPanel";
 import NotFound from "./components/notFound";
+import ForgotPassword from "./components/forgotPassword";
+import ResetPassword from "./components/resetPassword";
 
 const App = () => (
   <React.Fragment>
@@ -24,6 +26,11 @@ const App = () => (
         <Route path={"/admin/readers"} element={<AdminPanel section="readers" />} />
         <Route path={"/admin/categories"} element={<AdminPanel section="categories" />} />
         <Route path={"/admin/places"} element={<AdminPanel section="places" />} />
+        <Route path={"/admin/users"} element={<AdminPanel section="users" />} />
+        <Route path={"/admin/account"} element={<AdminPanel section="account" />} />
+        <Route path={"/forgot-password"} element={<ForgotPassword />} />
+        {/* Linked from the password reset email (see the API's mailer.js). */}
+        <Route path={"/reset-password/:token"} element={<ResetPassword />} />
 
         <Route path={"/not-found"} element={<NotFound />} />
         <Route path={"*"} element={<NotFound />} />
